@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Meditsina Markazi | Professional tibbiy xizmatlar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+        
+        /* Animation keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Stats counter animation */
+        .stat-number {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+
+    <!-- Header / Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50 backdrop-blur-sm bg-white/95">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-heartbeat text-blue-600 text-2xl"></i>
+                    <span class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">MediCare+</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition duration-300">Bosh sahifa</a>
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 transition duration-300">Xizmatlar</a>
+                    <a href="#stats" class="text-gray-700 hover:text-blue-600 transition duration-300">Statistika</a>
+                    <a href="#order" class="text-gray-700 hover:text-blue-600 transition duration-300">Buyurtma</a>
+                </div>
+                <button class="md:hidden text-gray-700 focus:outline-none" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-white border-t" id="mobile-menu">
+            <div class="flex flex-col space-y-3 px-4 py-3">
+                <a href="#home" class="text-gray-700 hover:text-blue-600 py-2 transition">Bosh sahifa</a>
+                <a href="#services" class="text-gray-700 hover:text-blue-600 py-2 transition">Xizmatlar</a>
+                <a href="#stats" class="text-gray-700 hover:text-blue-600 py-2 transition">Statistika</a>
+                <a href="#order" class="text-gray-700 hover:text-blue-600 py-2 transition">Buyurtma</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-indigo-600/10"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="flex-1 text-center lg:text-left fade-in-up">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+                        <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Sog'lig'ingiz</span>
+                        <br>bizning qo'limizda
+                    </h1>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        Professional shifokorlar, zamonaviy jihozlar va yuqori sifatli xizmat. Sizning sog'lig'ingiz - bizning asosiy vazifamiz.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#order" class="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition duration-300 text-center shadow-lg hover:shadow-xl">
+                            <i class="fas fa-calendar-alt mr-2"></i>Yozilish
+                        </a>
+                        <a href="#services" class="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-blue-50 transition duration-300 text-center">
+                            <i class="fas fa-info-circle mr-2"></i>Xizmatlar
+                        </a>
+                    </div>
+                </div>
+                <div class="flex-1 fade-in-up">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-full filter blur-3xl opacity-20"></div>
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=600&fit=crop" alt="Doctor" class="rounded-2xl shadow-2xl relative z-10 w-full object-cover h-80 lg:h-auto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Bizning Xizmatlar</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Yuqori sifatli va zamonaviy tibbiy xizmatlar</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Service 1 -->
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg hover-scale transition duration-300 border border-blue-100">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-stethoscope text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Umumiy tekshiruv</h3>
+                    <p class="text-gray-600">To'liq tibbiy ko'rik, kasalliklarni erta aniqlash va profilaktika</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl p-6 shadow-lg hover-scale transition duration-300 border border-indigo-100">
+                    <div class="bg-indigo-600 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-microscope text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Laboratoriya</h3>
+                    <p class="text-gray-600">Zamonaviy uskunalar bilan 500+ turdagi tahlillar</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg hover-scale transition duration-300 border border-blue-100">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-heartbeat text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Kardiologiya</h3>
+                    <p class="text-gray-600">Yurak-qon tomir tizimi kasalliklarini davolash</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl p-6 shadow-lg hover-scale transition duration-300 border border-indigo-100">
+                    <div class="bg-indigo-600 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-brain text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Nevrologiya</h3>
+                    <p class="text-gray-600">Asab tizimi kasalliklarini diagnostika va davolash</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-6 shadow-lg hover-scale transition duration-300 border border-blue-100">
+                    <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-child text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Pediatriya</h3>
+                    <p class="text-gray-600">Bolalar salomatligi, vaksinatsiya va rivojlanish monitoringi</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl p-6 shadow-lg hover-scale transition duration-300 border border-indigo-100">
+                    <div class="bg-indigo-600 w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-teeth text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Stomatologiya</h3>
+                    <p class="text-gray-600">Tishlarni davolash, protezlash va estetik stomatologiya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="py-16 bg-gradient-to-br from-blue-900 to-indigo-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <i class="fas fa-chart-line text-9xl absolute top-20 left-10"></i>
+            <i class="fas fa-heartbeat text-8xl absolute bottom-20 right-10"></i>
+        </div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">Bizning Yutuqlarimiz</h2>
+                <div class="w-24 h-1 bg-blue-400 mx-auto rounded-full"></div>
+                <p class="text-blue-100 mt-4 max-w-2xl mx-auto">Ishonch va professionalizm - bizning asosiy tamoyillarimiz</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Stat 1 -->
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-2xl hover:bg-white/20 transition duration-300">
+                    <div class="text-4xl font-bold mb-2">
+                        <span class="stat-number" data-target="15890">0</span>
+                    </div>
+                    <div class="text-2xl mb-2">
+                        <i class="fas fa-smile text-blue-300"></i>
+                    </div>
+                    <p class="text-sm uppercase tracking-wide">Mamnun Bemorlar</p>
+                </div>
+                
+                <!-- Stat 2 -->
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-2xl hover:bg-white/20 transition duration-300">
+                    <div class="text-4xl font-bold mb-2">
+                        <span class="stat-number" data-target="245">0</span>
+                    </div>
+                    <div class="text-2xl mb-2">
+                        <i class="fas fa-user-md text-blue-300"></i>
+                    </div>
+                    <p class="text-sm uppercase tracking-wide">Mutaxassis Shifokorlar</p>
+                </div>
+                
+                <!-- Stat 3 -->
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-2xl hover:bg-white/20 transition duration-300">
+                    <div class="text-4xl font-bold mb-2">
+                        <span class="stat-number" data-target="3560">0</span>
+                    </div>
+                    <div class="text-2xl mb-2">
+                        <i class="fas fa-calendar-check text-blue-300"></i>
+                    </div>
+                    <p class="text-sm uppercase tracking-wide">Muvaffaqiyatli Operatsiyalar</p>
+                </div>
+                
+                <!-- Stat 4 -->
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-2xl hover:bg-white/20 transition duration-300">
+                    <div class="text-4xl font-bold mb-2">
+                        <span class="stat-number" data-target="98">0</span><span>%</span>
+                    </div>
+                    <div class="text-2xl mb-2">
+                        <i class="fas fa-star text-blue-300"></i>
+                    </div>
+                    <p class="text-sm uppercase tracking-wide">Bemorlar Qoniqishi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="order" class="py-16 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Buyurtma Berish</h2>
+                    <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+                    <p class="text-gray-600 mt-4">Online qabulga yoziling, biz siz bilan bog'lanamiz</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-xl p-6 md:p-8 border border-blue-100">
+                    <form id="orderForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    <i class="fas fa-user text-blue-600 mr-2"></i>Ism Familiya
+                                </label>
+                                <input type="text" id="fullname" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition"
+                                    placeholder="Ismingizni kiriting">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    <i class="fas fa-phone text-blue-600 mr-2"></i>Telefon raqam
+                                </label>
+                                <input type="tel" id="phone" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition"
+                                    placeholder="+998 XX XXX XX XX">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    <i class="fas fa-envelope text-blue-600 mr-2"></i>Email
+                                </label>
+                                <input type="email" id="email" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition"
+                                    placeholder="example@mail.com">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">
+                                    <i class="fas fa-stethoscope text-blue-600 mr-2"></i>Xizmat turi
+                                </label>
+                                <select id="service" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition">
+                                    <option value="">Tanlang</option>
+                                    <option value="umumiy_tekshiruv">Umumiy tekshiruv</option>
+                                    <option value="laboratoriya">Laboratoriya</option>
+                                    <option value="kardiologiya">Kardiologiya</option>
+                                    <option value="nevrologiya">Nevrologiya</option>
+                                    <option value="pediatriya">Pediatriya</option>
+                                    <option value="stomatologiya">Stomatologiya</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-calendar-day text-blue-600 mr-2"></i>Qulay vaqt
+                            </label>
+                            <select id="time" required 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition">
+                                <option value="">Tanlang</option>
+                                <option value="09:00-10:00">09:00 - 10:00</option>
+                                <option value="10:00-11:00">10:00 - 11:00</option>
+                                <option value="11:00-12:00">11:00 - 12:00</option>
+                                <option value="14:00-15:00">14:00 - 15:00</option>
+                                <option value="15:00-16:00">15:00 - 16:00</option>
+                                <option value="16:00-17:00">16:00 - 17:00</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">
+                                <i class="fas fa-comment text-blue-600 mr-2"></i>Qo'shimcha ma'lumot
+                            </label>
+                            <textarea id="message" rows="3" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200 transition"
+                                placeholder="Sizni qiziqtirgan savollar yoki alomatlar haqida yozing..."></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-indigo-700 transition duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02]">
+                            <i class="fas fa-paper-plane mr-2"></i>Yuborish
+                        </button>
+                    </form>
+                    
+                    <!-- Success Message -->
+                    <div id="successMessage" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg text-center">
+                        <i class="fas fa-check-circle text-2xl mb-2"></i>
+                        <p>Arizangiz muvaffaqiyatli qabul qilindi! Tez orada siz bilan bog'lanamiz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <i class="fas fa-heartbeat text-blue-400 text-2xl"></i>
+                    <span class="text-xl font-bold">MediCare+</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-telegram text-2xl"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-instagram text-2xl"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-facebook text-2xl"></i></a>
+                </div>
+            </div>
+            <div class="text-center text-gray-400 text-sm mt-6">
+                <p>&copy; 2024 MediCare+ Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Statistics counter animation with Intersection Observer
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let animated = false;
+        
+        const animateNumbers = () => {
+            if (animated) return;
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 50;
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        stat.innerText = Math.ceil(current);
+                        setTimeout(updateCounter, 30);
+                    } else {
+                        stat.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+            animated = true;
+        };
+        
+        // Intersection Observer for stats section
+        const statsSection = document.getElementById('stats');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(statsSection);
+        
+        // Form submission handler
+        const form = document.getElementById('orderForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const fullname = document.getElementById('fullname').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const service = document.getElementById('service').value;
+            const time = document.getElementById('time').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if (!fullname || !phone || !email || !service || !time) {
+                alert("Iltimos, barcha majburiy maydonlarni to'ldiring!");
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert("Iltimos, to'g'ri email manzilini kiriting!");
+                return;
+            }
+            
+            // Phone validation (simple)
+            const phoneRegex = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,5}[-\s\.]?[0-9]{1,5}$/;
+            if (!phoneRegex.test(phone) && phone.length < 9) {
+                alert("Iltimos, to'g'ri telefon raqamini kiriting!");
+                return;
+            }
+            
+            // Here you would typically send data to server
+            console.log({
+                fullname,
+                phone,
+                email,
+                service,
+                time,
+                message
+            });
+            
+            // Show success message
+            successMessage.classList.remove('hidden');
+            
+            // Reset form
+            form.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        
+        // Add smooth scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add responsive touch improvements
+        if ('ontouchstart' in window) {
+            document.body.style.cursor = 'pointer';
+        }
+        
+        // Add viewport adjustment for mobile devices
+        function adjustViewport() {
+            const viewport = document.querySelector('meta[name="viewport"]');
+            if (window.innerWidth <= 768) {
+                viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes');
+            }
+        }
+        
+        window.addEventListener('resize', adjustViewport);
+        adjustViewport();
+    </script>
+</body>
+</html>
